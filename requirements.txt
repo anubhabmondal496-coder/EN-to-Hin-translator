@@ -1,0 +1,19 @@
+# Core deep learning
+torch
+numpy
+
+# Dataset & BPE tokenization
+datasets
+tokenizers
+
+# Bengali Unicode text normalization
+csebuetnlp-normalizer
+
+# Training logs, progress bars & attention heatmaps
+tqdm
+tensorboard
+matplotlib
+
+# Evaluation (BLEU score)
+torchmetrics
+sacrebleu

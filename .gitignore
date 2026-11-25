@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Project data, saved tokenizers & model weights
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# TensorBoard logs & outputs
+runs/
+logs/
+*.tfevents*
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
