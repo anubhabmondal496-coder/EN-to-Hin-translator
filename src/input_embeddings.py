@@ -1,8 +1,12 @@
 import math
 import torch
 import torch.nn as nn
-from Positional_encoding import PositionalEncoding
 from pathlib import Path
+
+try:
+    from .Positional_encoding import PositionalEncoding
+except ImportError:
+    from Positional_encoding import PositionalEncoding
 
 class InputEmbeddings(nn.Module):
     def __init__(self, d_model: int, vocab_size: int):

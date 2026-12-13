@@ -78,14 +78,16 @@ class Decoder(nn.Module):
 
 
 class ProjectionLayer(nn.Module):
-    """Projects decoder hidden states from d_model to target vocabulary logits."""
+    """Projects decoder hidden states from d_model to target vocabulary probabilities (or raw logits)."""
 
     def __init__(self, d_model: int, vocab_size: int) -> None:
         super().__init__()
         self.proj = nn.Linear(d_model, vocab_size)
+        self.softmax = nn.Softmax(dim=-1)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.proj(x)
+    def forward(self, x: torch.Tensor, apply_softmax: bool = True) -> torch.Tensor:
+        logits = self.proj(x)
+        return self.softmax(logits) if apply_softmax else logits
 
 
 def build_decoder(
@@ -135,7 +137,7 @@ if __name__ == "__main__":
     proj = ProjectionLayer(d_model=d_model, vocab_size=vocab_size)
 
     dec_output = decoder(dec_input, encoder_output, src_mask=src_mask, tgt_mask=tgt_pad_mask)
-    logits = proj(dec_output)
+    probs = proj(dec_output)
 
     # 4. Causality check: changing the last target token must not affect earlier token outputs
     tgt_tokens_modified = tgt_tokens.clone()
@@ -150,6 +152,7 @@ if __name__ == "__main__":
     print("Target input shape   :", dec_input.shape)
     print("Causal mask shape    :", causal_mask(S_tgt).shape)
     print("Decoder output shape :", dec_output.shape)
-    print("Logits shape         :", logits.shape)
+    print("Output probs shape   :", probs.shape)
+    print("Prob sum max err     :", (probs.sum(dim=-1) - 1.0).abs().max().item())
     print("Causality max diff   :", causality_diff)
-    print("Contains NaN         :", torch.isnan(logits).any().item())
+    print("Contains NaN         :", torch.isnan(probs).any().item())
