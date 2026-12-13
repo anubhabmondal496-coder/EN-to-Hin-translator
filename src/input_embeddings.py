@@ -25,11 +25,9 @@ if __name__ == "__main__":
     vocab_size = tok_en.get_vocab_size()
     d_model = 512
 
-    # 2. Tokenize a sentence and convert IDs to a PyTorch LongTensor
     sentence = "Hello, how are you?"
     token_ids = tok_en.encode(sentence).ids
     
-    # Add a batch dimension: [Seq_Len] -> [1, Seq_Len]
     input_tensor = torch.tensor(token_ids, dtype=torch.long).unsqueeze(0)
 
     # 3. Generate embeddings + add positional encoding
